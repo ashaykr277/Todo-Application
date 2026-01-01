@@ -6,14 +6,18 @@ const Todo = () => {
 
     const addTask = () => {
 
-        const tasks={
-            id:todo.length+1,
-            text:input, 
-            completed:false
+        const tasks = {
+            id: todo.length + 1,
+            text: input,
+            completed: false
         }
 
-        setTodo((prev)=>[...prev, tasks]);
+        setTodo((prev) => [...prev, tasks]);
         setInput("");
+    }
+
+    const deleteTask=(id)=>{
+        setTodo(todo.filter(t=>t.id!==id));
     }
 
     return (
@@ -25,8 +29,13 @@ const Todo = () => {
                 </div>
                 <div className="display">
                     {
-                        todo.map((t)=>{
-                            return <li key={t.id}>{t.text}</li>
+                        todo.map((t) => {
+                            return <li key={t.id}>
+                                <span>
+                                    {t.text}
+                                </span>
+                                <button onClick={()=>deleteTask(t.id)}>delete</button>
+                            </li>
                         })
                     }
                 </div>
